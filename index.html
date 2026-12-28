@@ -2,15 +2,15 @@
 <html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080d18"><link rel="icon" href="data:,"><title>Neon Foosball</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#060912;font-family:Arial,Helvetica,sans-serif;touch-action:none;user-select:none}canvas{display:block;width:100%;height:100%}
-#hud{position:absolute;inset:0;pointer-events:none;color:white;text-shadow:0 3px 8px #000}#top{position:absolute;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;font-weight:900;font-size:20px}#score{min-width:180px;height:58px;border-radius:16px;background:rgba(4,10,22,.78);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;gap:24px;font-size:34px;box-shadow:0 10px 30px rgba(0,0,0,.35)}.blue{color:#38bdf8}.red{color:#fb7185}.time{position:absolute;top:82px;left:50%;transform:translateX(-50%);font-size:13px;color:#bac5d9}
+#hud{position:absolute;inset:0;pointer-events:none;color:white;text-shadow:0 3px 8px #000}#top{position:absolute;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;font-weight:900;font-size:20px}.team{display:flex;align-items:center;gap:7px;letter-spacing:1px}.badge{font-size:9px;letter-spacing:.8px;padding:4px 7px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);color:#c7d2e2}.red .badge{color:#fecdd3;border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.1)}#score{min-width:180px;height:58px;border-radius:16px;background:rgba(4,10,22,.78);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;gap:24px;font-size:34px;box-shadow:0 10px 30px rgba(0,0,0,.35)}.blue{color:#38bdf8}.red{color:#fb7185}.time{position:absolute;top:82px;left:50%;transform:translateX(-50%);font-size:13px;color:#bac5d9}
 #start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(24,48,73,.35),rgba(3,5,10,.75));pointer-events:auto}#card{text-align:center;background:rgba(7,12,24,.92);border:1px solid rgba(255,255,255,.12);border-radius:24px;width:min(520px,86vw);padding:30px 22px;box-shadow:0 30px 90px #000}#card h1{font-size:48px;line-height:.9;margin:0 0 14px;font-style:italic;letter-spacing:-3px}#card h1 span{color:#38bdf8}#card p{color:#9aa6ba;margin:12px 0 24px}.primary{border:0;border-radius:10px;padding:15px 35px;font-size:18px;font-weight:900;color:white;background:linear-gradient(135deg,#38bdf8,#2563eb);box-shadow:0 12px 30px rgba(37,99,235,.35);cursor:pointer}
 #goal{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.3);font-size:72px;font-weight:1000;font-style:italic;opacity:0;transition:.25s}#goal.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .touch{display:none;position:absolute;bottom:max(18px,env(safe-area-inset-bottom));width:170px;height:170px;border:2px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.045);pointer-events:auto}#leftTouch{left:20px}#rightTouch{right:20px}.knob{position:absolute;width:70px;height:70px;border-radius:50%;left:48px;top:48px;background:rgba(56,189,248,.22);border:2px solid rgba(56,189,248,.5)}#rightTouch .knob{background:rgba(251,113,133,.22);border-color:rgba(251,113,133,.5)}
 @media(max-width:900px),(pointer:coarse){.touch{display:block}#top{top:max(8px,env(safe-area-inset-top));transform:translateX(-50%) scale(.78)}#score{height:52px}.time{top:64px}#card h1{font-size:38px}}
 @media(max-height:430px){.touch{width:120px;height:120px;bottom:8px}.knob{width:52px;height:52px;left:33px;top:33px}#leftTouch{left:10px}#rightTouch{right:10px}#top{top:5px;transform:translateX(-50%) scale(.68)}.time{top:48px}#card{padding:16px}#card h1{font-size:34px;margin-bottom:8px}#card p{margin:6px 0 12px}}
 </style></head><body>
-<canvas id="game"></canvas><div id="hud"><div id="top"><div class="blue">BLUE</div><div id="score"><span id="bs" class="blue">0</span><span style="color:#fff">:</span><span id="rs" class="red">0</span></div><div class="red">RED</div></div><div class="time" id="clock">00:00</div><div id="goal">GOL</div>
-<div id="start"><div id="card"><h1><span>NEON</span><br>FOOSBALL</h1><p>Hızlı masa • 1 Hakem • İlk 5 gol kazansın</p><button class="primary" id="play">OYUNA BAŞLA</button></div></div>
+<canvas id="game"></canvas><div id="hud"><div id="top"><div class="team blue"><span>BLUE</span><span class="badge">PLAYER</span></div><div id="score"><span id="bs" class="blue">0</span><span style="color:#fff">:</span><span id="rs" class="red">0</span></div><div class="team red"><span class="badge">CPU</span><span>RED</span></div></div><div class="time" id="clock">00:00</div><div id="goal">GOL</div>
+<div id="start"><div id="card"><h1><span>NEON</span><br>FOOSBALL</h1><p>Blue Player <b>vs</b> Red CPU • İlk 5 gol kazansın</p><button class="primary" id="play">OYUNA BAŞLA</button></div></div>
 <div class="touch" id="leftTouch"><div class="knob"></div></div><div class="touch" id="rightTouch"><div class="knob"></div></div></div>
 <script>
 const cv=document.getElementById('game'),c=cv.getContext('2d');let W,H,D;function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)}addEventListener('resize',resize);resize();
@@ -42,10 +42,25 @@ function drawTable(){calc();let t=table,x=t.x,y=t.y,w=t.w,h=t.h;
 function roundRect(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function fig(px,py,side,angle){c.save();c.translate(px,py);c.rotate(angle);c.shadowBlur=12;c.shadowColor=side==='blue'?'#38bdf8':'#fb7185';c.fillStyle=side==='blue'?'#2097cc':'#d94b67';roundRect(-12,-19,24,38,8);c.fill();c.fillStyle='rgba(255,255,255,.15)';c.fillRect(-8,-14,16,5);c.fillStyle='#eabfa0';c.beginPath();c.arc(0,-23,8,0,7);c.fill();c.restore()}
 function world(t){let rodX=t.x+t.w/2+rod.x*t.w*.78,rodY=t.y+t.h/2;return{rodX,rodY}}
-function update(){if(!running||paused)return;let controls= (keys.w?-.1:0)+(keys.s?.1:0)+touch.left;
- // Player blue horizontal rod and red A.I. rod
- let pr=rods[0];pr.ys=pr.ys.map((v,i)=>Math.max(-.42,Math.min(.42,v+(keys.w?-.012:0)+(keys.s?.012:0)+touch.left*.012)));rods[2].ys=rods[2].ys.map((v,i)=>Math.max(-.34,Math.min(.34,v+(keys.a?-.012:0)+(keys.d?.012:0)+touch.right*.012)));
- for(let i=1;i<rods.length;i+=2){if(i===1){let speed=(ball.y/ (table.h/2)-rods[i].ys[1])*0.018;rods[i].ys=rods[i].ys.map(v=>Math.max(-.42,Math.min(.42,v+speed)));}else{let ai=(ball.y/(table.h/2)-rods[i].ys[0])*0.012;rods[i].ys=rods[i].ys.map(v=>Math.max(-.34,Math.min(.34,v+ai)));}}
+function update(){if(!running||paused)return;
+ // Blue oyuncu kontrolü
+ let pr=rods[0];pr.ys=pr.ys.map(v=>Math.max(-.42,Math.min(.42,v+(keys.w?-.012:0)+(keys.s?.012:0)+touch.left*.012)));rods[2].ys=rods[2].ys.map(v=>Math.max(-.34,Math.min(.34,v+(keys.a?-.012:0)+(keys.d?.012:0)+touch.right*.012)));
+
+ // Red CPU: topu tahmin ederek savunma ve hücum çubuklarını bağımsız hareket ettirir
+ function predictedBallY(targetX){
+  if(ball.vx===0)return ball.y;
+  let travel=(targetX-ball.x)/((ball.vx/(table.w*.5*60))||.0001),y=ball.y+(ball.vy/(table.h*.5*60))*travel;
+  let span=2;
+  y=((y+span)%(span*2))-span;if(y>1)y=2-y;if(y<-1)y=-2-y;
+  return Math.max(-1,Math.min(1,y));
+ }
+ let defense=rods[1],defenseTarget=ball.x>.25?.78:-.42;
+ let defenseY=(ball.x>.25?predictedBallY(.42):ball.y*0.72)+(defenseTarget*.03);
+ for(let i=0;i<defense.ys.length;i++){let v=defense.ys[i],target=defenseY-(i-1)*.08*ball.vy/180;let delta=target-v;v+=Math.max(-.022,Math.min(.022,delta*.12));defense.ys[i]=Math.max(-.42,Math.min(.42,v))}
+
+ let attack=rods[3],ballNearRed=ball.x>.05&&ball.vx>=-5,attackingTarget=ballNearRed?ball.y:0.1*(ball.y>0?1:-1);
+ for(let i=0;i<attack.ys.length;i++){let v=attack.ys[i],offset=(i===0?-1:1)*.09,delta=attackingTarget+offset-v;v+=Math.max(-.018,Math.min(.018,delta*(ballNearRed?.15:.07)));attack.ys[i]=Math.max(-.34,Math.min(.34,v))}
+
  ball.x+=ball.vx/(table.w*.5*60);ball.y+=ball.vy/(table.h*.5*60);ball.vx*=.998;ball.vy*=.998;
  if(Math.abs(ball.x)>1-.02){}
  let xpx=table.x+table.w/2+ball.x*table.w*.5,ypx=table.y+table.h/2+ball.y*table.h*.5;
