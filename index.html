@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Neon Yarışı</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="2D araba yarışı oyunu"></canvas>
+
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">NR</span><span>NEON <b>RUSH</b></span></div>
+      <div class="hud">
+        <div class="hud-item"><span class="label">MESAFE</span><strong id="distance">0.00</strong><small>KM</small></div>
+        <div class="hud-item speed"><span class="label">HIZ</span><strong id="speed">0</strong><small>KM/S</small></div>
+        <div class="hud-item"><span class="label">SKOR</span><strong id="score">00000</strong></div>
+      </div>
+      <button id="pauseBtn" class="icon-btn" aria-label="Duraklat">Ⅱ</button>
+    </header>
+
+    <section id="startScreen" class="overlay visible">
+      <div class="panel start-panel">
+        <p class="eyebrow">GECE YARIŞI</p>
+        <h1>NEON <span>RUSH</span></h1>
+        <p class="tagline">Araçları geç, nefes kesen yolculuğu tamamla.</p>
+        <button id="startBtn" class="primary-btn"><span>YARIŞA BAŞLA</span><b>›</b></button>
+        <div class="controls"><kbd>←</kbd><kbd>→</kbd><span>Hareket</span><kbd>↑</kbd><span>Gaz</span><kbd>↓</kbd><span>Fren</span></div>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="overlay">
+      <div class="panel small-panel"><p class="eyebrow">OYUN DURAKLATILDI</p><h2>NEON RUSH</h2><button id="resumeBtn" class="primary-btn">DEVAM ET</button></div>
+    </section>
+
+    <section id="gameOverScreen" class="overlay">
+      <div class="panel small-panel">
+        <p class="eyebrow">YARIŞ BİTTİ</p><h2>ÇARPMA!</h2>
+        <div class="results"><div><span>MESAFE</span><b id="finalDistance">0.00 KM</b></div><div><span>SKOR</span><b id="finalScore">00000</b></div></div>
+        <button id="restartBtn" class="primary-btn"><span>TEKRAR OYNA</span><b>↻</b></button>
+      </div>
+    </section>
+
+    <div class="nitro-wrap"><span>NİTRO</span><div class="nitro-bar"><i id="nitroFill"></i></div></div>
+
+    <div class="touch-controls">
+      <div class="touch-left"><button id="leftBtn" aria-label="Sola">‹</button><button id="rightBtn" aria-label="Sağa">›</button></div>
+      <button id="brakeBtn" class="pedal brake" aria-label="Fren">FREN</button>
+      <button id="nitroBtn" class="pedal nitro" aria-label="Nitro">N²O</button>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
