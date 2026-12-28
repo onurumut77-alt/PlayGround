@@ -16,3 +16,13 @@
 - 👤 [Explore the creator's projects](https://go.ondev.store/onurumut77-alt).
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 <!-- omgithub:readme:end -->
+
+## River Raid 3D
+
+Tarayıcıda çalışan, Türkçe arayüzlü bir 3D nehir çatışma oyunu. `index.html` dosyasını açın veya proje klasöründe `python3 -m http.server 8000` çalıştırıp `http://localhost:8000` adresine gidin. Three.js modülü CDN üzerinden yüklenir; oynarken internet bağlantısı gerekir.
+
+- **Yön:** `←` / `→` veya `A` / `D`
+- **Ateş:** `Space`
+- **Dokunmatik:** Ekrandaki yön ve ateş düğmeleri
+
+Düşman teknelerini ve üsleri vurup puan kazanın, yakıt kutularını toplayın ve nehirde ilerledikçe zorlaşan bölümlerde hayatta kalın.
