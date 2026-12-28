@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07130d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
   <title>UEFA Street 3D</title>
   <style>
     :html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07130d;font-family:Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -21,6 +26,8 @@
     #goal{position:absolute;top:39%;left:50%;transform:translate(-50%,-50%) scale(.4);font-size:82px;font-weight:1000;font-style:italic;color:#fff;text-shadow:0 5px 0 #b90e3c,0 10px 30px #000;opacity:0;transition:.25s}.show{opacity:1!important;transform:translate(-50%,-50%) scale(1)!important}
     #notice{position:absolute;left:50%;bottom:115px;transform:translateX(-50%);font-size:14px;background:rgba(0,0,0,.5);border-radius:20px;padding8px 14px;opacity:.8}
     @media(max-width:700px){#topbar{width:74vw;height:48px;top:10px}#topbar .team{font-size:13px}.score{font-size:25px;height:36px;line-height:36px;min-width:65px}.time{font-size:11px;bottom:-20px}#controls{left:14px;bottom:18px;width:128px;height:128px}#stick{width:58px;height:58px;left:35px;top:35px}#actions{right:10px;bottom:18px;transform:scale(.82);transform-origin:bottom right}#notice{display:none}}
+    @media(max-width:900px) and (orientation:portrait){#topbar{width:88vw}.team{max-width:105px;overflow:hidden}#controls{width:118px;height:118px}#stick{left:30px;top:30px}#actions{transform:scale(.78);transform-origin:bottom right}#card h1{font-size:32px}}
+    @media(max-height:430px){#topbar{top:max(5px,env(safe-area-inset-top));height:42px}.time{bottom:-18px}#controls{left:max(12px,env(safe-area-inset-left));bottom:8px;width:112px;height:112px}#stick{width:50px;height:50px;left:31px;top:31px}#actions{right:max(8px,env(safe-area-inset-right));bottom:8px;transform:scale(.72);transform-origin:bottom right}#card{padding:14px 18px}.primary{padding:11px 28px}#card p{margin:5px 0 12px}}
   </style>
 </head>
 <body>
@@ -70,7 +77,9 @@ setInterval(()=>{if(running&&!goalPause){let m=Math.floor(timeLeft/60),s=Math.ce
  document.getElementById('shoot').onpointerdown=e=>{e.preventDefault();shoot()};document.getElementById('pass').onpointerdown=e=>{e.preventDefault();pass()};
 let joy=document.getElementById('controls'),stick=document.getElementById('stick'),active=false;function joymove(e){if(!active)return;let r=joy.getBoundingRect?joy.getBoundingRect():joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy,l=Math.hypot(dx,dy),m=43;if(l>m){dx=dx/l*m;dy=dy/l*m}stick.style.transform=`translate(${dx}px,${dy}px)`;touch.x=dx/m;touch.y=dy/m}joy.addEventListener('pointerdown',e=>{active=true;joy.setPointerCapture(e.pointerId);joymove(e)});joy.addEventListener('pointermove',joymove);function joyend(){active=false;touch.x=0;touch.y=0;stick.style.transform='translate(0,0)'}joy.addEventListener('pointerup',joyend);joy.addEventListener('pointercancel',joyend);
 document.getElementById('sprint').onpointerdown=()=>touch.sprint=true;document.getElementById('sprint').onpointerup=()=>touch.sprint=false;document.getElementById('sprint').onpointercancel=()=>touch.sprint=false;
-addEventListener('keydown',e=>{if(e.code==='Space')e.preventDefault()});requestAnimationFrame(loop);
+addEventListener('keydown',e=>{if(e.code==='Space')e.preventDefault()});
+if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
