@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Renkli Balonlar</title>
+  <style>
+    :root {
+      --ink: #263766;
+      --cream: #fffaf1;
+      --sky: #cfeff5;
+      --coral: #ff6b68;
+      --yellow: #ffd85a;
+      --blue: #5d91df;
+      --green: #56c891;
+      --purple: #9d82df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      font-family: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255,255,255,.9) 0 3px, transparent 4px),
+        linear-gradient(145deg, #dff7f6 0%, #cdeaf6 58%, #bde5ea 100%);
+      background-size: 56px 56px, auto;
+      user-select: none;
+    }
+    .app { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
+    header {
+      height: 96px;
+      display: grid;
+      grid-template-columns: 220px 1fr 220px;
+      align-items: center;
+      padding: 16px 34px;
+    }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:900; font-size:23px; }
+    .brand-mark { width:48px; height:48px; border:4px solid white; border-radius:50%; background:var(--coral); box-shadow:0 5px 0 rgba(38,55,102,.12); position:relative; }
+    .brand-mark:after { content:""; position:absolute; width:18px; height:18px; background:var(--yellow); border-radius:50%; left:11px; top:-7px; border:3px solid white; }
+    .progress-wrap { justify-self:center; width:min(420px, 80%); }
+    .progress-label { display:flex; justify-content:space-between; font-size:14px; font-weight:800; margin-bottom:7px; }
+    .progress-track { height:16px; padding:3px; border-radius:20px; background:rgba(255,255,255,.75); box-shadow: inset 0 2px 4px rgba(38,55,102,.08); }
+    .progress-bar { height:100%; width:10%; border-radius:20px; background:linear-gradient(90deg, var(--coral), #ff9a74); transition:.45s cubic-gradient(.2,.8,.2,1); }
+    .sound-btn { justify-self:end; width:58px; height:58px; border:0; border-radius:50%; background:white; color:var(--ink); box-shadow:0 7px 0 rgba(63,120,145,.12), 0 10px 24px rgba(63,120,145,.12); cursor:pointer; display:grid; place-items:center; }
+    .sound-btn svg { width:27px; }
+
+    main { min-height:0; display:grid; grid-template-columns:minmax(220px, 1fr) minmax(420px, 1.25fr) minmax(220px, 1fr); align-items:center; gap:18px; padding:0 34px 12px; }
+    .left-panel, .right-panel { min-height:520px; position:relative; }
+    .mascot-card { position:absolute; left:2%; top:50%; transform:translateY(-52%); text-align:center; width:220px; }
+    .speech { position:absolute; z-index:3; top:-38px; left:112px; min-width:170px; padding:13px 18px; background:white; border-radius:24px 24px 24px 7px; font-size:18px; font-weight:900; box-shadow:0 8px 25px rgba(63,120,145,.13); }
+    .mascot { width:190px; height:190px; margin:auto; position:relative; filter:drop-shadow(0 14px 10px rgba(63,120,145,.12)); }
+    .mascot-body { position:absolute; width:155px; height:155px; border-radius:48% 52% 45% 55%; background:#70b9a8; border:7px solid white; left:18px; top:20px; }
+    .ear { position:absolute; width:58px; height:70px; background:#70b9a8; border:7px solid white; border-radius:55% 55% 30% 30%; top:-4px; z-index:-1; }
+    .ear.left { left:15px; transform:rotate(-20deg); } .ear.right { right:15px; transform:rotate(20deg); }
+    .eye { position:absolute; width:12px; height:16px; background:var(--ink); border-radius:50%; top:63px; }
+    .eye.left { left:49px; } .eye.right { right:49px; }
+    .cheek { position:absolute; width:24px; height:11px; border-radius:50%; background:#ff9d91; opacity:.8; top:91px; }
+    .cheek.left { left:28px; } .cheek.right { right:28px; }
+    .mouth { position:absolute; width:23px; height:14px; border:4px solid var(--ink); border-top:0; border-radius:0 0 20px 20px; left:66px; top:91px; }
+
+    .game-card { height:min(570px, calc(100dvh - 180px)); min-height:470px; background:rgba(255,255,255,.45); border:2px solid rgba(255,255,255,.75); border-radius:44px; padding:28px 32px 22px; box-shadow:0 18px 45px rgba(63,120,145,.12); text-align:center; position:relative; }
+    .target-row { display:flex; justify-content:center; align-items:center; gap:12px; height:82px; }
+    .target-text { font-size:22px; font-weight:900; }
+    .target-circle { width:62px; height:62px; border-radius:50%; border:7px solid white; box-shadow:0 5px 0 rgba(38,55,102,.12); transition:.3s; }
+    .balloon-field { height:calc(100% - 82px); position:relative; }
+    .balloon { position:absolute; width:125px; height:125px; border-radius:50% 50% 46% 46%; border:5px solid rgba(255,255,255,.85); box-shadow:inset -12px -14px 18px rgba(38,55,102,.12), 0 10px 0 rgba(38,55,102,.08), 0 18px 28px rgba(63,120,145,.12); cursor:pointer; transform-origin:center bottom; transition:transform .18s, filter .18s; -webkit-tap-highlight-color:transparent; }
+    .balloon:after { content:""; position:absolute; left:50%; bottom:-20px; width:21px; height:25px; transform:translateX(-50%); background:inherit; clip-path:polygon(50% 0,100% 100%,0 100%); }
+    .balloon:before { content:""; position:absolute; width:13px; height:25px; background:rgba(255,255,255,.55); border-radius:50%; left:25px; top:18px; transform:rotate(30deg); }
+    .balloon:nth-of-type(1) { left:7%; top:12%; } .balloon:nth-of-type(2) { right:8%; top:10%; } .balloon:nth-of-type(3) { left:37%; top:43%; } .balloon:nth-of-type(4) { left:8%; bottom:8%; } .balloon:nth-of-type(5) { right:9%; bottom:7%; }
+    .balloon:hover { transform:scale(1.07) rotate(-2deg); }
+    .balloon.pop { animation:pop .32s ease-out forwards; }
+    @keyframes pop { 0%{transform:scale(1)} 45%{transform:scale(.78)} 100%{transform:scale(0); opacity:0} }
+
+    .hearts { position:absolute; right:3%; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:14px; }
+    .heart { width:62px; height:62px; border-radius:50%; background:white; display:grid; place-items:center; box-shadow:0 7px 18px rgba(63,120,145,.12); }
+    .heart svg { width:36px; fill:#ff7e7b; }
+    .heart.lost svg { fill:#b7cbd1; }
+    .reward { position:absolute; right:5%; bottom:7%; width:150px; text-align:center; }
+    .star { width:78px; height:78px; margin:auto; display:grid; place-items:center; background:var(--yellow); clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 35%); filter:drop-shadow(0 8px 0 rgba(38,55,102,.10)); }
+    .star-count { font-size:22px; font-weight:900; margin-top:-4px; }
+
+    footer { height:72px; display:flex; align-items:center; justify-content:center; padding-bottom:10px; }
+    .nav { height:58px; display:flex; align-items:center; gap:8px; padding:6px; border-radius:34px; background:rgba(255,255,255,.78); box-shadow:0 8px 22px rgba(63,120,145,.11); }
+    .nav button { width:46px; height:46px; border:0; border-radius:50%; background:transparent; color:#8198a2; cursor:pointer; display:grid; place-items:center; }
+    .nav button.active { background:var(--coral); color:white; box-shadow:0 4px 0 rgba(38,55,102,.10); }
+    .nav svg { width:23px; height:23px; fill:currentColor; }
+
+    .overlay { position:absolute; inset:0; z-index:20; border-radius:44px; background:rgba(255,255,255,.88); backdrop-filter:blur(8px); display:none; place-items:center; text-align:center; }
+    .overlay.show { display:grid; }
+    .overlay-box { max-width:330px; }
+    .overlay-icon { font-size:76px; line-height:1; }
+    .overlay h2 { font-size:38px; margin:12px 0 6px; }
+    .overlay p { margin:0 0 20px; color:#66798a; font-weight:700; }
+    .again { border:0; border-radius:24px; background:var(--coral); color:white; padding:14px 28px; font-size:18px; font-weight:900; box-shadow:0 7px 0 #d94d56; cursor:pointer; }
+
+    @media (max-width:900px) {
+      header { grid-template-columns:170px 1fr 70px; padding:12px 18px; }
+      main { grid-template-columns:1fr minmax(430px, 1.8fr); padding:0 18px 8px; }
+      .right-panel { display:none; } .left-panel { min-height:470px; }
+      .mascot-card { width:170px; left:0; } .speech { left:82px; top:-45px; min-width:150px; }
+    }
+    @media (max-width:650px) {
+      header { height:76px; grid-template-columns:1fr 58px; }
+      .brand { font-size:18px; } .brand-mark { width:42px; height:42px; } .progress-wrap { position:absolute; left:78px; right:78px; top:62px; width:auto; }
+      main { grid-template-columns:1fr; padding:30px 10px 4px; }
+      .left-panel { display:none; }
+      .game-card { height:calc(100dvh - 170px); min-height:390px; padding:18px 12px 12px; border-radius:28px; }
+      .target-row { height:68px; } .target-text { font-size:18px; } .target-circle { width:52px; height:52px; }
+      .balloon-field { height:calc(100% - 68px); }
+      .balloon { width:92px; height:92px; }
+      .balloon:nth-of-type(1) { left:4%; top:8%; } .balloon:nth-of-type(2) { right:4%; top:8%; } .balloon:nth-of-type(3) { left:38%; top:40%; } .balloon:nth-of-type(4) { left:7%; bottom:7%; } .balloon:nth-of-type(5) { right:7%; bottom:7%; }
+      footer { height:62px; } .nav { height:52px; } .nav button { width:40px; height:40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><div class="brand-mark"></div><span>Renkli Toplar</span></div>
+      <div class="progress-wrap"><div class="progress-label"><span>Macera</span><span id="levelText">1 / 5</span></div><div class="progress-track"><div class="progress-bar" id="progress"></div></div></div>
+      <button class="sound-btn" id="soundBtn" aria-label="Sesi kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="soundWaves" d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></button>
+    </header>
+
+    <main>
+      <aside class="left-panel">
+        <div class="mascot-card">
+          <div class="speech" id="speech">Hadi renkleri eşleştir!</div>
+          <div class="mascot"><div class="ear left"></div><div class="ear right"></div><div class="mascot-body"><div class="eye left"></div><div class="eye right"></div><div class="cheek left"></div><div class="cheek right"></div><div class="mouth"></div></div></div>
+        </div>
+      </aside>
+
+      <section class="game-card">
+        <div class="target-row"><div class="target-text" id="targetText">Şu rengi bul:</div><div class="target-circle" id="targetCircle"></div></div>
+        <div class="balloon-field" id="field"></div>
+        <div class="overlay" id="overlay"><div class="overlay-box"><div class="overlay-icon">🏆</div><h2>Harikasın!</h2><p id="endText">Tüm renkleri buldun.</p><button class="again" id="again">Tekrar Oyna</button></div></div>
+      </section>
+
+      <aside class="right-panel">
+        <div class="hearts" id="hearts">
+          <div class="heart"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.33-8.1C.66 9.75 2.13 5 6.3 5c2.16 0 4.1 1.38 5.7 3.5C13.6 6.38 15.54 5 17.7 5c4.17 0 5.64 4.75 3.63 7.9C19 16.65 12 21 12 21Z"/></svg></div>
+          <div class="heart"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.33-8.1C.66 9.75 2.13 5 6.3 5c2.16 0 4.1 1.38 5.7 3.5C13.6 6.38 15.54 5 17.7 5c4.17 0 5.64 4.75 3.63 7.9C19 16.65 12 21 12 21Z"/></svg></div>
+          <div class="heart"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.33-8.1C.66 9.75 2.13 5 6.3 5c2.16 0 4.1 1.38 5.7 3.5C13.6 6.38 15.54 5 17.7 5c4.17 0 5.64 4.75 3.63 7.9C19 16.65 12 21 12 21Z"/></svg></div>
+        </div>
+        <div class="reward"><div class="star"></div><div class="star-count"><span id="stars">0</span> Yıldız</div></div>
+      </aside>
+    </main>
+
+    <footer><nav class="nav" aria-label="Oyun menüsü"><button class="active" aria-label="Oyun"><svg viewBox="0 0 24 24"><path d="M8 5h8l3 3v8l-3 3H8l-3-3V8l3-3Zm2 3v3H7v2h3v3h2v-3h3v-2h-3V8h-2Z"/></svg></button><button aria-label="Yıldızlar"><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6 1-4.8 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1L12 2.5Z"/></svg></button><button aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M19.1 13.2c.1-.4.1-.8.1-1.2s0-.8-.1-1.2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-2-1.2L14.3 3h-4.6l-.4 2.5a7 7 0 0 0-2 1.2l-2.5-1-2 3.5 2.1 1.6c-.1.4-.1.8-.1 1.2s0 .8.1 1.2L2.8 15l2 3.5 2.5-1a7 7 0 0 0 2 1.2l.4 2.3h4.6l.4-2.3a7 7 0 0 0 2-1.2l2.5 1 2-3.5-2.1-1.8ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"/></svg></button></nav></footer>
+  </div>
+
+  <script>
+    const colors = [
+      {name:'Kırmızı', value:'#ff6b68'}, {name:'Sarı', value:'#ffd85a'},
+      {name:'Mavi', value:'#5d91df'}, {name:'Yeşil', value:'#56c891'},
+      {name:'Mor', value:'#9d82df'}
+    ];
+    let round = 1, stars = 0, lives = 3, target, soundOn = true;
+    const field = document.getElementById('field'), targetCircle = document.getElementById('targetCircle');
+
+    function speak(text) { document.getElementById('speech').textContent = text; }
+    function tone(ok) {
+      if (!soundOn) return;
+      try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=ok?660:180; g.gain.setValueAtTime(.08,ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.22); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+.22); } catch(e) {}
+    }
+    function setupRound() {
+      field.innerHTML='';
+      target = colors[(round-1) % colors.length];
+      targetCircle.style.background=target.value;
+      document.getElementById('levelText').textContent = `${round} / 5`;
+      document.getElementById('progress').style.width = `${round*20}%`;
+      speak(`${target.name} renkli topu bul!`);
+      let shuffled = [...colors].sort(()=>Math.random-.5);
+      if (!shuffled.includes(target)) shuffled[0]=target;
+      shuffled.slice(0,5).forEach((c,i)=>{
+        if (i===0 && c!==target) { shuffled[0]=target; }
+      });
+      let options=[target, ...colors.filter(c=>c!==target).sort(()=>Math.random-.5).slice(0,4)].sort(()=>Math.random-.5);
+      options.forEach(c=>{
+        const b=document.createElement('button'); b.className='balloon'; b.style.background=c.value; b.setAttribute('aria-label',c.name+' renkli balon');
+        b.onclick=()=>choose(c,b); field.appendChild(b);
+      });
+    }
+    function choose(c,el) {
+      if (el.classList.contains('pop')) return;
+      if (c===target) {
+        el.classList.add('pop'); tone(true); stars++; document.getElementById('stars').textContent=stars; speak(['Harika!','Aferin!','Çok güzel!','Süpersin!'][round%4]);
+        setTimeout(()=>{ if(round>=5) finish(); else {round++; setupRound();} },650);
+      } else {
+        tone(false); lives--; speak('Tekrar dene!'); el.animate([{transform:'translateX(0)'},{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'translateX(0)'}],{duration:300});
+        const hearts=[...document.queryAll ? [] : document.querySelectorAll('.heart')]; hearts.forEach((h,i)=>h.classList.toggle('lost',i>=lives));
+        if(lives<=0) setTimeout(()=>finish(false),500);
+      }
+    }
+    function finish(won=true) {
+      const ov=document.getElementById('overlay'); document.getElementById('endText').textContent=won?`${stars} yıldız kazandın!`:'Biraz daha dene, yapabilirsin!'; ov.classList.add('show');
+    }
+    document.getElementById('again').onclick=()=>{ round=1; stars=0; lives=3; document.getElementById('stars').textContent='0'; document.querySelectorAll('.heart').forEach(h=>h.classList.remove('lost')); document.getElementById('overlay').classList.remove('show'); setupRound(); };
+    document.getElementById('soundBtn').onclick=()=>{ soundOn=!soundOn; document.getElementById('soundWaves').style.display=soundOn?'':'none'; };
+    setupRound();
+  </script>
+</body>
+</html>
