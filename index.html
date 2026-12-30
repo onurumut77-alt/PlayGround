@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#07172f" />
+  <title>Stadyum Golü</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <canvas id="game" aria-label="Futbol oyunu"></canvas>
+
+    <section id="menu" class="overlay active">
+      <div class="hero-card">
+        <div class="badge">GOAL LEAGUE</div>
+        <h1>STADYUM<br><span>GOLÜ</span></h1>
+        <p>Topu kaleye gönder, kaleciyi geç!</p>
+        <button id="playBtn" class="primary-btn"><span>OYUNA BAŞLA</span><b>➜</b></button>
+      </div>
+    </section>
+
+    <header id="hud">
+      <div class="score-box"><small>ATTIĞIN</small><strong id="score">0</strong></div>
+      <div class="round-box"><small>ŞUT</small><strong><span id="shots">0</span>/10</strong></div>
+      <button id="pauseBtn" aria-label="Duraklat">Ⅱ</button>
+    </header>
+
+    <aside id="streak" class="hidden"><b>0</b><small>GOL SERİSİ</small></aside>
+
+    <section id="pauseMenu" class="overlay">
+      <div class="panel"><h2>Duraklatıldı</h2><button id="resumeBtn" class="primary-btn">DEVAM ET</button><button id="restartBtn" class="secondary-btn">YENİDEN BAŞLA</button></div>
+    </section>
+
+    <section id="result" class="overlay">
+      <div class="panel"><div class="badge">MAÇ SONU</div><h2 id="resultTitle">Harika!</h2><div class="result-score"><strong id="finalScore">0</strong><small>GOL</small></div><button id="againBtn" class="primary-btn">TEKRAR OYNA</button></div>
+    </section>
+
+    <div id="hint">Kaydırarak nişan al</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
